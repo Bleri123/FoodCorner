@@ -4,14 +4,224 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Food Corner | Good Food, Good Mood</title>
+  <style>
+    :root {
+      --orange: #f47b20;
+      --ink: #1d1d1d;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    header {
+      min-height: 80px;
+      padding: 0 7vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff;
+    }
+
+    .brand {
+      color: var(--ink);
+      font-size: 3rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .brand span { color: var(--orange); }
+
+    nav ul {
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    nav a {
+      display: block;
+      padding: .7rem 1.05rem;
+      border-radius: 7px;
+      color: var(--ink);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    nav a[aria-current="page"],
+    nav a:hover,
+    nav a:focus-visible {
+      color: #fff;
+      background: var(--orange);
+    }
+
+    .hero {
+      min-height: 620px;
+      display: grid;
+      align-items: center;
+      justify-items: start;
+      padding: 5rem 7vw;
+      text-align: left;
+      color: #fff;
+      background: linear-gradient(rgba(0, 0, 0, .48), rgba(0, 0, 0, .48)),
+        url("../assets/images/hero-home-v2.png") center / cover no-repeat;
+    }
+
+    .hero-content { max-width: 720px; }
+
+    .eyebrow {
+      margin: 0 0 1rem;
+      letter-spacing: .14em;
+      font-size: .85rem;
+      font-weight: 400;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2.6rem, 6vw, 4.8rem);
+      line-height: 1.08;
+    }
+
+    .hero h1 span,
+    .hero-copy span { display: block; }
+
+    .hero-copy {
+      margin: 1.5rem 0 2rem;
+      font-size: 1.12rem;
+      line-height: 1.65;
+      font-weight: 300;
+    }
+
+    .button {
+      display: inline-block;
+      padding: .9rem 1.45rem;
+      border-radius: 6px;
+      background: var(--orange);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      background: #d96510;
+    }
+
+    a:focus-visible {
+      outline: 3px solid #222;
+      outline-offset: 3px;
+    }
+
+    .popular, .why-choose {
+      padding: 4rem 7vw;
+      text-align: center;
+      font-size: 1.125rem;
+    }
+
+    .popular h2, .why-choose h2 { font-size: 2.3rem; }
+    .popular > p, .why-choose > p { font-size: 1.35rem; }
+
+    .dish-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+      text-align: left;
+    }
+
+    .dish-grid article {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #eee;
+      border-radius: 10px;
+      padding-bottom: 2rem;
+    }
+
+    .dish-grid img {
+      width: 100%;
+      height: 270px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .dish-grid h3, .dish-grid p, .dish-grid a { margin-left: 1.25rem; margin-right: 1.25rem; }
+    .dish-grid h3 { margin-top: 1.5rem; font-size: 1.6rem; }
+    .dish-grid p { margin-bottom: 1.5rem; line-height: 1.6; }
+    .dish-grid a { margin-top: auto; color: var(--orange); font-weight: 700; text-decoration: none; }
+    .dish-grid a:hover { text-decoration: underline; }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 2rem;
+      margin-top: 2.5rem;
+    }
+
+    .feature-icon {
+      width: 72px;
+      height: 72px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 1.25rem;
+      border-radius: 50%;
+      background: #fff0e4;
+      color: var(--orange);
+    }
+
+    .feature-icon svg { width: 32px; height: 32px; }
+    .feature-grid h3 { font-size: 1.4rem; }
+    .feature-grid article > p:last-child { line-height: 1.6; }
+
+    footer {
+      padding: 3.5rem 7vw 1.5rem;
+      color: #fff;
+      background: radial-gradient(ellipse at center, #294c37 0%, #102f20 55%, #081f14 100%);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1.4fr;
+      gap: 2rem;
+    }
+    footer h2 { margin: 0 0 1.25rem; font-size: 1.2rem; }
+    footer .footer-brand { font-size: 2rem; }
+    .footer-brand span { color: var(--orange); }
+    footer p, footer li { line-height: 1.7; }
+    footer ul { list-style: none; padding: 0; margin: 0; }
+    footer li { margin-bottom: .5rem; }
+    footer a { color: inherit; text-decoration: none; }
+    footer a:hover { color: #ffb479; }
+    .copyright { border-top: 1px solid rgba(255,255,255,.25); margin: 2.5rem 0 0; padding-top: 1.5rem; text-align: center; }
+
+    @media (max-width: 800px) {
+      .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 560px) {
+      header { padding: 1rem 5vw; }
+      .brand { font-size: 1.6rem; }
+      footer .footer-brand { font-size: 1.6rem; }
+      nav a { padding: .6rem .65rem; }
+      .hero { min-height: 560px; }
+      .dish-grid { grid-template-columns: 1fr; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
   <header>
-    <a href="index.html" aria-label="Food Corner home">Food Corner</a>
+    <a class="brand" href="index.html" aria-label="Food Corner home"><span>Food</span>Corner</a>
 
     <nav aria-label="Main navigation">
       <ul>
-        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html" aria-current="page">Home</a></li>
         <li><a href="menu.html">Menu</a></li>
         <li><a href="events.html">Events</a></li>
       </ul>
@@ -19,80 +229,80 @@
   </header>
 
   <main>
-    <section aria-labelledby="hero-title">
-      <img
-        src=""
-        alt=""
-      >
-
-      <div>
-        <p>GOOD FOOD, GOOD MOOD</p>
-        <h1 id="hero-title">Delicious Food For Every Moment</h1>
-        <p>Discover fresh ingredients, amazing flavors and a memorable dining experience.</p>
-        <a href="menu.html">View the menu</a>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <p class="eyebrow">GOOD FOOD, GOOD MOOD</p>
+        <h1 id="hero-title"><span>Delicious Food</span><span>For Every Moment</span></h1>
+        <p class="hero-copy"><span>Discover fresh ingridients, amazing flavors</span><span>and a memorable dining experience</span></p>
+        <a class="button" href="menu.html">View Our Menu</a>
       </div>
     </section>
 
-    <section aria-labelledby="popular-dishes-title">
+    <section class="popular" aria-labelledby="popular-dishes-title">
       <h2 id="popular-dishes-title">Our Popular Dishes</h2>
       <p>Explore some of our most popular dishes.</p>
 
+      <div class="dish-grid">
       <article>
-        <img src="" alt="">
+        <img src="../assets/images/classic-burger-v2.png" alt="Classic burger">
         <h3>Classic Burger</h3>
         <p>Juicy beef burger with fresh vegetables and special sauce.</p>
         <a href="menu.html">View Details &rarr;</a>
       </article>
 
       <article>
-        <img src="" alt="">
+        <img src="../assets/images/pasta-carbonara-v2.png" alt="Pasta carbonara">
         <h3>Pasta Carbonara</h3>
         <p>Traditional Italian pasta with creamy sauce and bacon.</p>
         <a href="menu.html">View Details &rarr;</a>
       </article>
 
       <article>
-        <img src="" alt="">
+        <img src="../assets/images/grilled-salmon-v2.png" alt="Grilled salmon">
         <h3>Grilled Salmon</h3>
         <p>Fresh salmon with seasonal vegetables and herbs.</p>
         <a href="menu.html">View Details &rarr;</a>
       </article>
+      </div>
     </section>
 
-    <section aria-labelledby="why-choose-title">
+    <section class="why-choose" aria-labelledby="why-choose-title">
       <h2 id="why-choose-title">Why Choose FoodCorner?</h2>
       <p>We are committed to giving you the best dining experience.</p>
 
+      <div class="feature-grid">
       <article>
-        <p aria-hidden="true">&#127793;</p>
+        <p class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v5a3 3 0 0 0 6 0V3M7 3v18M17 21V11M17 11c-2 0-3-2-3-4s1-4 3-4 3 2 3 4-1 4-3 4Z"/></svg></p>
         <h3>Fresh Ingredients</h3>
         <p>Always fresh and high quality food.</p>
       </article>
 
       <article>
-        <p aria-hidden="true">&#9733;</p>
+        <p class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-9-5.7-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.3-9 12-9 12Z"/></svg></p>
         <h3>Great Taste</h3>
         <p>Delicious meals prepared by experts.</p>
       </article>
 
       <article>
-        <p aria-hidden="true">&#127968;</p>
+        <p class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1H3ZM16 5a3 3 0 0 1 0 6M17 14a5 5 0 0 1 4 5v1h-3"/></svg></p>
         <h3>Cozy Atmosphere</h3>
         <p>A comfortable place for everyone.</p>
       </article>
 
       <article>
-        <p aria-hidden="true">&#10084;</p>
+        <p class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1L12 2Z"/></svg></p>
         <h3>Excellent Service</h3>
         <p>Our team is always here for you.</p>
       </article>
+      </div>
     </section>
   </main>
 
   <footer>
+    <div class="footer-grid">
     <section aria-labelledby="footer-brand-title">
-      <h2 id="footer-brand-title">FoodCorner</h2>
-      <p>A modern restaurant serving delicious food and great moments.</p>
+      <h2 id="footer-brand-title" class="footer-brand"><span>Food</span>Corner</h2>
+      <p>A modern restaurant serving<br>delicious food and great moments.</p>
     </section>
 
     <section aria-labelledby="quick-links-title">
@@ -112,8 +322,9 @@
         <li><span aria-hidden="true">&#128205;</span> Prishtina, XK</li>
       </ul>
     </section>
+    </div>
 
-    <p>&copy; 2026 FoodCorner. All rights reserved.</p>
+    <p class="copyright">&copy; 2026 FoodCorner. All rights reserved.</p>
   </footer>
 </body>
 </html>
